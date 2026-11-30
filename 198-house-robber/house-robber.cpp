@@ -6,7 +6,6 @@ public:
         {
             return 0;
         }
-
         if(dp[i]!=-1) return dp[i];
 
         int steal = nums[i] + houserob(i+2, nums,dp);
