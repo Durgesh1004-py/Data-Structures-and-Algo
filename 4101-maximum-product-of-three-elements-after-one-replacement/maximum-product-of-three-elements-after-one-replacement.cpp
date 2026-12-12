@@ -1,28 +1,20 @@
 class Solution {
 public:
-    long long maxProduct(vector<int>& nums) {
-        int n = nums.size();
-        long long maxi1 = LLONG_MIN;
-        long long maxi2 = LLONG_MIN;
-        int j = -1;
+    long long maxProduct(const vector<int>& nums) {
+        int max1 = 0, max2 = 0;
 
-        for(int i=0; i<n; i++)
-        {
-            if(abs(nums[i])>maxi1)
-            {
-                maxi1 = abs(nums[i]);
-                j = i;
+        for (int num : nums) {
+            num = abs(num);
+
+            if (max1 <= num) {
+                max2 = max1;
+                max1 = num;
+            }
+            else if (max2 <= num) {
+                max2 = num;
             }
         }
 
-        for(int i=0; i<n; i++)
-        {
-            if(abs(nums[i])>maxi2 && i!=j)
-            {
-                maxi2 = abs(nums[i]);
-            }
-        }
-        long long ans = maxi1*maxi2*100000;
-        return ans;    
+        return max1 * 100'000LL * max2;
     }
 };
